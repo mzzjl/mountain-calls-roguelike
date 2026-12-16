@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #0d1420; color: #e8eef7;
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex; align-items: stretch; justify-content: center;
+  }
+  #layout { display: flex; gap: 18px; padding: 18px; width: 1240px; max-width: 100vw; }
+  #mapwrap {
+    background: #101b2c; border: 2px solid #35507a; border-radius: 10px;
+    padding: 14px 16px; position: relative; flex: 0 0 auto;
+  }
+  #map {
+    margin: 0; font-family: "DejaVu Sans Mono", Consolas, monospace;
+    font-size: 19px; line-height: 1.28; letter-spacing: 1px; font-weight: 700;
+  }
+  .rock { color: #54677f; } .pine { color: #3fae6a; } .path { color: #8fa3bd; }
+  .scree { color: #c9a86a; } .ice { color: #bfe9ff; } .chasm { color: #ff9d5c; }
+  .river { color: #4db8ff; } .bridge { color: #d8b078; } .fire { color: #ffb347; }
+  .gate { color: #ffe27a; } .shrine { color: #ffd700; } .beast { color: #ff5c5c; }
+  .rockfall { color: #ff8a5c; } .gear { color: #7dffd4; } .food { color: #ffc46b; }
+  .herb { color: #9dff7a; } .wolf { color: #ff6b81; }
+  .player { color: #ffffff; background: #b3541e; border-radius: 3px; }
+  #panel {
+    flex: 1 1 auto; min-width: 300px; background: #132136;
+    border: 2px solid #35507a; border-radius: 10px; padding: 16px 20px;
+  }
+  #panel h1 { margin: 0; font-size: 30px; line-height: 1.1; letter-spacing: 2px; color: #ffe9b0; }
+  .sub { margin: 6px 0 14px; font-style: italic; color: #a9bed8; font-size: 16px; }
+  dl { margin: 0; display: grid; grid-template-columns: 92px 1fr; row-gap: 7px; font-size: 16.5px; }
+  dt { color: #8fb7e8; font-variant: small-caps; letter-spacing: 1px; }
+  dd { margin: 0; }
+  .hearts { color: #ff8fa3; letter-spacing: 2px; }
+  .log {
+    margin: 14px 0; padding: 10px 12px; background: #0d1828;
+    border-left: 4px solid #b3541e; font-size: 16px; line-height: 1.35;
+  }
+  .log p { margin: 3px 0; }
+  .legend, .keys, .credits { font-size: 13.5px; line-height: 1.45; color: #a9bed8; }
+  .credits { color: #7f96b5; font-style: italic; }
+  #overlay {
+    position: fixed; inset: 0; display: flex; align-items: center;
+    justify-content: center; background: rgba(5, 10, 18, 0.62);
+  }
+  #overlay[hidden] { display: none; }
+  .card {
+    width: 620px; max-width: 92vw; background: #16263f; color: #eef4fc;
+    border: 3px solid #d8a24a; border-radius: 14px; padding: 26px 34px;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.55); font-size: 18px; line-height: 1.45;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 28px; letter-spacing: 1.5px; color: #ffe9b0; }
+  .option { margin: 10px 0; font-size: 20px; }
+  .option b {
+    display: inline-block; width: 34px; height: 34px; line-height: 34px;
+    text-align: center; background: #b3541e; border-radius: 8px; margin-right: 10px;
+  }
+  .option span { display: block; margin-left: 48px; font-size: 15.5px; color: #b9cde6; }
+  .hint { color: #ffd98a; font-style: italic; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+</head>
+<body>
+<div id="layout">
+  <div id="mapwrap"><pre id="map" aria-label="ASCII mountain pass map"></pre></div>
+  <aside id="panel"></aside>
+</div>
+<div id="overlay" hidden></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
